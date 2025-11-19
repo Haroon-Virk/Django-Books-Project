@@ -1,0 +1,18 @@
+{% extends 'books/base.html' %}
+{% block title %}Results{% endblock %}
+{% block myhdg %}Results{% endblock %}
+{% block body_block %}
+  {% if name %}
+    <p>Hello {{ name }}!</p>
+  {% endif %}
+  {% if booklist %}
+    <h3>Books found:</h3>
+    <ul>
+      {% for book in booklist %}
+        <li>{{ book.title }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No books found for that category.</p>
+  {% endif %}
+{% endblock %}

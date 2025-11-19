@@ -1,0 +1,15 @@
+{% extends 'books/base.html' %}
+{% block title %}Home{% endblock %}
+{% block body_block %}
+
+  {% if login_message %}
+    <p>{{ login_message }}</p>
+  {% endif %}
+
+  <h2>List of Books</h2>
+  <ol>
+    {% for book in booklist %}
+      <li><a href="{% url 'books:detail' book.id %}">{{ book.title }}</a></li>
+    {% endfor %}
+  </ol>
+{% endblock %}

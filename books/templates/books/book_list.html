@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UWindsor Dev Club — Books</title>
+  <link rel="stylesheet" href="{% static 'books/styles.css' %}?v=3">
+</head>
+<body>
+  <header>
+    <nav class="menu">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About Us</a>
+      <a href="{% url 'book_list' %}">Books</a>
+    </nav>
+  </header>
+
+  <main class="features">
+    <h2>Books ({{ count }})</h2>
+
+    {% if books %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Pages</th>
+              <th>Price ($)</th>
+              <th>Publisher</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in books %}
+              <tr>
+                <td>{{ b.title }}</td>
+                <td>{{ b.get_category_display }}</td>
+                <td>{{ b.num_pages }}</td>
+                <td>{{ b.price|floatformat:2 }}</td>
+                <td>{{ b.publisher.name }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No books in the database yet. Add some via the <a href="{% url 'admin:index' %}">Admin</a>.</p>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>© 2025 UWindsor Dev Club</p>
+  </footer>
+</body>
+</html>

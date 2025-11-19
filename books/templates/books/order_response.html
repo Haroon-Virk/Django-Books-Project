@@ -1,0 +1,19 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Order Placed{% endblock %}
+{% block myhdg %}Order Confirmation{% endblock %}
+
+{% block body_block %}
+  <p><strong>Order ID:</strong> {{ order.id }}</p>
+  <p><strong>Member:</strong> {{ order.member }}</p>
+  <p><strong>Order Type:</strong> {{ order.get_order_type_display }}</p>
+
+  <h3>Books in this order:</h3>
+  <ul>
+    {% for b in books %}
+      <li>{{ b.title }}</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{% url 'books:index' %}">Back to Home</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'books/base.html' %}
+{% block title %}Find Books{% endblock %}
+{% block myhdg %}Find Books{% endblock %}
+{% block body_block %}
+  <form action="{% url 'books:findbooks' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Find Books">
+  </form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'books/base.html' %}
+{% block title %}Thanks{% endblock %}
+{% block myhdg %}Thanks!{% endblock %}
+
+{% block body_block %}
+  <p>Your selected options:</p>
+  <ul>
+    {% for c in choices %}
+      <li>{{ c }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "books/base.html" %}
+
+{% block title %}Check Reviews{% endblock %}
+
+{% block body_block %}
+  <h2>Check Reviews</h2>
+
+  {% if book %}
+    <h3>{{ book.title }}</h3>
+  {% endif %}
+
+  {% if not is_member %}
+    <p>{{ message }}</p>
+
+  {% else %}
+    {% if has_reviews %}
+      <p>Average rating for this book is: {{ avg_rating|floatformat:1 }}</p>
+    {% else %}
+      <p>{{ message }}</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

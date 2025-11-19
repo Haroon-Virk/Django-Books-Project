@@ -1,0 +1,13 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Place Order{% endblock %}
+{% block myhdg %}Place a New Order{% endblock %}
+
+{% block body_block %}
+  <h2>Place an Order</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Submit Order">
+  </form>
+{% endblock %}

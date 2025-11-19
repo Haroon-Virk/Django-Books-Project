@@ -1,0 +1,150 @@
+
+
+:root{
+  --bg: #0f172a;        /* slate-900 */
+  --panel: #111827;     /* gray-900 */
+  --ink: #e5e7eb;       /* gray-200 */
+  --muted: #9ca3af;     /* gray-400 */
+  --accent: #60a5fa;    /* blue-400 */
+  --accent-strong:#3b82f6; /* blue-500 */
+  --border:#1f2937;     /* gray-800 */
+  --success:#22c55e;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+
+/* ----- CSS Reset (minimal) ----- */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ height:100%; }
+body,h1,h2,h3,h4,p,ul,ol{ margin:0; }
+ul,ol{ padding-left:1.25rem; }
+img{ max-width:100%; display:block; }
+
+/* ----- Page base ----- */
+body{
+  background:linear-gradient(180deg, var(--bg) 0%, #0b1220 100%);
+  color:var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 24px;
+}
+
+header{
+  background: rgba(17,24,39,0.75);
+  border:1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Titles */
+h1{ font-size: 1.9rem; font-weight:800; letter-spacing:.2px; }
+h2{ font-size: 1.3rem; font-weight:700; margin-top: 1rem; }
+p{ color: var(--ink); }
+
+/* ----- Nav bar (matches base.html classes) ----- */
+nav ul{ list-style:none; padding:0; margin:10px 0 0; display:flex; flex-wrap:wrap; gap:10px; }
+.hbar1{ display:inline-flex; }
+.hbar1 a{
+  display:inline-flex; align-items:center; gap:.5rem;
+  text-decoration:none;
+  color: var(--ink);
+  background: #0b1220;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius: 10px;
+  transition: all .18s ease;
+}
+.hbar1 a:hover{ transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 6px 18px rgba(59,130,246,.25); }
+.hbar1 a:focus{ outline:2px solid var(--accent); outline-offset:2px; }
+
+hr{ border:none; height:1px; background:linear-gradient(90deg, transparent, var(--border), transparent); margin:14px 0 0; }
+
+/* ----- Main content panel ----- */
+main{
+  margin-top: 18px;
+  background: rgba(17,24,39,0.6);
+  border:1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+/* ----- Lists of books ----- */
+ol{
+  margin-top:.5rem;
+  counter-reset: item;
+}
+ol > li{
+  position:relative;
+  margin: .25rem 0 .25rem 1.25rem;
+  padding-left:.5rem;
+}
+ol > li::marker{ color: var(--muted); }
+ol a{
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color .18s ease, color .18s ease;
+}
+ol a:hover{
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+/* ----- Utility cards (optional for details/about) ----- */
+.card{
+  background:#0b1220;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  margin:10px 0;
+}
+.card h3{ margin:0 0 .25rem; font-size:1.1rem; }
+
+/* Key/value display */
+.kv{ display:grid; grid-template-columns: 140px 1fr; gap:.25rem 1rem; margin-top:.5rem; }
+.kv dt{ color: var(--muted); }
+.kv dd{ margin:0; }
+
+/* ----- Buttons (if you add more links) ----- */
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background: var(--accent);
+  color:#0e871e;
+  border:1px solid var(--accent-strong);
+  padding:8px 12px;
+  border-radius: 10px;
+  text-decoration:none;
+  font-weight:600;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px #0e871e; }
+.btn.secondary{ background: transparent; color: var(--ink); border-color: var(--border); }
+.btn.secondary:hover{ border-color: var(--accent); color: var(--accent); }
+
+/* ----- Alerts / messages (optional) ----- */
+.alert{ padding:10px 12px; border-radius:10px; border:1px solid; margin:12px 0; }
+.alert.info{ background:#0b1220; border-color: var(--accent); color: var(--ink); }
+.alert.success{ background:#062414; border-color: var(--success); }
+.alert.warn{ background:#241b06; border-color: var(--warning); }
+.alert.danger{ background:#2a0b0b; border-color: var(--danger); }
+
+/* ----- Forms & inputs (if needed later) ----- */
+input, select, textarea{
+  background:#0b1220;
+  border:1px solid var(--border);
+  color:var(--ink);
+  border-radius:8px;
+  padding:8px 10px;
+}
+label{ color:var(--muted); }
+
+/* ----- Responsive tweaks ----- */
+@media (max-width:720px){
+  .kv{ grid-template-columns: 1fr; }
+  header, main{ padding: 14px; border-radius: 12px; }
+  body{ padding: 16px; }
+  h1{ font-size:1.6rem; }
+}

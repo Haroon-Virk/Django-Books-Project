@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>eBook Website — {% block title %}Welcome{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'books/styles.css' %}">
+</head>
+<body>
+  <header>
+    <h1>{% block myhdg %}Hello Muhammad{% endblock %}</h1>
+    <nav>
+      <ul>
+        <li class="hbar1"><a href="{% url 'books:index' %}">Home</a></li>
+        <li class="hbar1"><a href="{% url 'books:about' %}">About</a></li>
+        <li class="hbar1"><a href="{% url 'books:findbooks' %}">Find Books</a></li>
+        <li class="hbar1"><a href="{% url 'books:place_order' %}">Place Order</a></li>
+        <li class="hbar1"><a href="{% url 'books:feedback1' %}">Feedback</a></li>
+        <li class="hbar1"><a href="{% url 'books:review' %}">Review a book</a></li>
+
+      </ul>
+    </nav>
+    <hr>
+  </header>
+  <main>
+    {% block body_block %}***{% endblock %}
+  </main>
+</body>
+</html>

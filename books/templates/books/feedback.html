@@ -1,0 +1,10 @@
+{% extends 'books/base.html' %}
+{% block title %}Feedback{% endblock %}
+{% block myhdg %}Feedback{% endblock %}
+{% block body_block %}
+  <form action="{% url 'books:feedback1' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Done">
+  </form>
+{% endblock %}

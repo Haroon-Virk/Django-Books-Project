@@ -1,0 +1,103 @@
+/* books/static/books/lab5.css */
+
+/* Reset-ish */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+:root {
+  --bg: #fafbff;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --brand: #3b82f6;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Navbar spacing + link styles */
+.sitebar { background: #0f172a; }
+.sitebar .inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+.nav {
+  display: flex;
+  justify-content: center;   /* center the whole group */
+  gap: 64px;                 /* << spacing between items */
+}
+.nav a,
+.nav a:link,
+.nav a:visited {
+  color: #e5e7eb;            /* no more blue */
+  text-decoration: none;     /* remove underline */
+  font-size: 18px;
+  font-weight: 600;
+  padding: 6px 10px;         /* extra click area */
+  border-radius: 10px;
+}
+.nav a:hover { background: rgba(255,255,255,.08); }
+
+
+
+/* Page */
+.container {
+  max-width: 960px;
+  margin: 24px auto 56px;
+  padding: 0 20px;
+}
+
+/* Card sections */
+.section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 18px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.section + .section { margin-top: 24px; }
+
+.hdr {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Lists */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li {
+  padding: 6px 0;
+  border-top: 1px dashed var(--line);
+}
+.list li:first-child { border-top: 0; }
+
+/* Helpers */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  color: #0f172a;
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 8px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 28px;
+  font-size: 13px;
+}
+
+/* Links inside content */
+a { color: var(--brand); }
+a:hover { text-decoration: underline; }
+
+/* Make text slightly larger on big screens */
+@media (min-width: 1100px) {
+  body { font-size: 17px; }
+}

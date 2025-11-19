@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>eBook Website</title>
+</head>
+<body>
+
+{% if booklist %}
+  <h2>List of Books</h2>
+  <ol>
+    {% for book in booklist %}
+      <li>{{ book.title }}</li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <strong>There are no available books!</strong>
+{% endif %}
+
+<!-- e) Hardcoded link first -->
+<p><a href="/books/about/">About page</a></p>
+
+<!-- f) Then use namespacing (keep both to show you did it) -->
+<p><a href="{% url 'books:about' %}">About page</a></p>
+
+</body>
+</html>

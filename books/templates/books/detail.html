@@ -1,0 +1,12 @@
+{% extends 'books/base.html' %}
+{% block title %}Book Detail{% endblock %}
+{% block myhdg %}Book Detail{% endblock %}
+{% block body_block %}
+  <dl class="kv">
+    <a href="{% url 'myapp:chk_reviews' book.id %}">Check average reviews</a>
+
+    <dt>Title:</dt><dd>{{ book.title }}</dd>
+    <dt>Price:</dt><dd>{{ book.price }}</dd>
+    <dt>Publisher:</dt><dd>{{ book.publisher }}</dd>
+  </dl>
+{% endblock %}
